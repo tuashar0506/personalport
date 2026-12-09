@@ -73,6 +73,7 @@ export interface Project {
   tech: string[];
   category: string;
   number: string;
+  context?: string;
 }
 
 export const projects: Project[] = [
@@ -82,6 +83,23 @@ export const projects: Project[] = [
     tech: ["GNS3", "Cisco Packet Tracer", "VLAN", "Routing"],
     category: "network",
     number: "01",
+    context: "ACADEMIC NETWORK PROJECT",
+  },
+  {
+    name: "Digital Forensics Coursework",
+    description: "Completed guided coursework labs covering memory, USB, email, and network evidence, including traffic analysis with Wireshark and NetworkMiner.",
+    tech: ["Memory Analysis", "USB Evidence", "Wireshark", "NetworkMiner"],
+    category: "defense",
+    number: "02",
+    context: "COURSEWORK & LABS",
+  },
+  {
+    name: "Cybersecurity Lab Practice",
+    description: "Built security fundamentals through controlled labs in Linux security tools, basic penetration testing, password and hash analysis, and CVE research.",
+    tech: ["Kali Linux", "Nmap", "Hash Analysis", "TryHackMe"],
+    category: "security",
+    number: "03",
+    context: "GUIDED LAB PRACTICE",
   },
   {
     name: "Lifelink",
@@ -89,7 +107,7 @@ export const projects: Project[] = [
     description: "A full-stack health and emergency services platform built for Nepal, with appointment booking, medicine information, and role-based user and admin features.",
     tech: ["React", "Node.js", "MySQL", "JWT"],
     category: "development",
-    number: "02",
+    number: "04",
   },
   {
     name: "IDS_Guard",
@@ -97,7 +115,7 @@ export const projects: Project[] = [
     description: "A Python learning project exploring network monitoring and intrusion-detection concepts.",
     tech: ["Python", "Network Security", "IDS"],
     category: "defense",
-    number: "03",
+    number: "05",
   },
   {
     name: "PortScanX",
@@ -105,7 +123,7 @@ export const projects: Project[] = [
     description: "A small Python project for exploring port and service discovery in controlled, authorized lab environments.",
     tech: ["Python", "Networking", "Sockets"],
     category: "security",
-    number: "04",
+    number: "06",
   },
 ];
 
