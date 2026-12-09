@@ -1,16 +1,20 @@
 import { useEffect, useState } from "react";
-import { Menu, X, TerminalSquare } from "lucide-react";
+import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
 
 const links = [
-  { href: "#home", label: "home" },
-  { href: "#about", label: "about" },
-  { href: "#skills", label: "skills" },
-  { href: "#projects", label: "projects" },
-  { href: "#education", label: "education" },
-  { href: "#contact", label: "contact" },
+  { href: "#about", label: "About" },
+  { href: "#skills", label: "Skills" },
+  { href: "#projects", label: "Projects" },
+  { href: "#education", label: "Journey" },
 ];
 
-export default function Navbar() {
+export default function Navbar({
+  theme,
+  onToggleTheme,
+}: {
+  theme: "dark" | "light";
+  onToggleTheme: () => void;
+}) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -20,63 +24,42 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  return (
-    <header
-      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
-        scrolled ? "bg-ink/85 backdrop-blur-md border-b border-edge" : "bg-transparent"
-      }`}
-    >
-      <nav className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-        <a href="#home" className="flex items-center gap-2 font-mono text-sm group">
-          <TerminalSquare className="w-5 h-5 text-neon" />
-          <span className="text-muted2">~/</span>
-          <span className="text-slate-100 group-hover:text-neon transition-colors">tushar.pradhan</span>
-          <span className="term-cursor" style={{ height: "0.9em" }} />
-        </a>
+  useEffect(() => {
+    if (!open) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [open]);
 
-        <div className="hidden md:flex items-center gap-7 font-mono text-[13px]">
-          {links.map((l, i) => (
-            <a
-              key={l.href}
-              href={l.href}
-              className="text-muted2 hover:text-neon transition-colors"
-            >
-              <span className="text-neon/60 mr-1">0{i + 1}.</span>
-              {l.label}
+  return (
+    <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
+      <nav className="site-nav" aria-label="Main navigation">
+        <a href="#home" className="brand-mark" onClick={() => setOpen(false)} aria-label="Tushar Pradhan home">
+          <span className="brand-monogram">TP</span>
+          <span className="brand-name">Tushar Pradhan<span>.</span></span>
+        </a>
+        <div className={`nav-links ${open ? "nav-open" : ""}`}>
+          {links.map((link, i) => (
+            <a key={link.href} href={link.href} onClick={() => setOpen(false)}>
+              <span className="nav-index">0{i + 1}</span>{link.label}
             </a>
           ))}
-          <a
-            href="mailto:tusharpradhan619@gmail.com"
-            className="ml-2 px-4 py-1.5 border border-neon/50 text-neon hover:bg-neon hover:text-ink transition-all duration-200"
-          >
-            hire_me
+          <a className="nav-contact" href="#contact" onClick={() => setOpen(false)}>
+            Say hello <ArrowUpRight size={15} />
           </a>
         </div>
-
-        <button
-          className="md:hidden text-slate-200"
-          onClick={() => setOpen(!open)}
-          aria-label="Toggle menu"
-        >
-          {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-        </button>
-      </nav>
-
-      {open && (
-        <div className="md:hidden bg-ink/95 backdrop-blur-md border-b border-edge px-6 py-4 font-mono text-sm">
-          {links.map((l, i) => (
-            <a
-              key={l.href}
-              href={l.href}
-              onClick={() => setOpen(false)}
-              className="block py-2.5 text-muted2 hover:text-neon transition-colors"
-            >
-              <span className="text-neon/60 mr-2">0{i + 1}.</span>
-              {l.label}
-            </a>
-          ))}
+        <div className="nav-tools">
+          <button className="theme-toggle" onClick={onToggleTheme} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`} title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}>
+            {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
+          </button>
+          <a className="nav-resume" href="/resume.html" target="_blank" rel="noreferrer">View CV <ArrowUpRight size={15} /></a>
+          <button className="mobile-menu-button" onClick={() => setOpen((value) => !value)} aria-expanded={open} aria-label={open ? "Close navigation menu" : "Open navigation menu"}>
+            {open ? <X size={21} /> : <Menu size={21} />}
+          </button>
         </div>
-      )}
+      </nav>
     </header>
   );
 }

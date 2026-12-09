@@ -1,39 +1,44 @@
-# TUSHAR_OS — Tushar Pradhan
+# Tushar Pradhan — Cybersecurity Portfolio
 
-Purple cyberpunk portfolio desktop for an ethical hacking and cybersecurity student. React, TypeScript, Vite, and Tailwind.
+A responsive, single-page portfolio for Tushar Pradhan, an Ethical Hacking and Cybersecurity student. Built with React, TypeScript, and Vite, with a dramatic image-led hero and a vivid purple visual identity.
 
-## Run and build
+## Run locally
 
-Use Node.js 22 or newer. Run `npm ci`, then `npm run dev`. Run `npm run build` to generate `dist/`.
+Use Node.js 22 or newer.
 
-Cloudflare Pages uses the `main` branch, build command `npm run build`, and output directory `dist`. The site assumes hosting at the root of tusharpradhan.com.np.
+```sh
+npm ci
+npm run dev
+```
 
-## Interface
+Create the production site with `npm run build`. Vite writes the static site to `dist/`.
 
-- Skippable boot screen, remembered locally.
-- Draggable, resizable, minimizable desktop windows; fullscreen modules on mobile.
-- Identity, project vault, arsenal, CTF notes, interactive learning map, GitHub, credentials, journey, notes, résumé, contact, and preferences.
-- Ctrl/Cmd+K command palette; Ctrl+backtick terminal; Escape closes the focused window.
-- Linux-style browser terminal with virtual files, pipes, manuals, history, autocomplete, transcript export, and visual modes. It does not run a real shell or send scans.
-- Optional sound, matrix, and CRT effects. Sound starts off. Reduced-motion support and keyboard controls are included.
-- Telemetry is explicitly simulated. GitHub data comes from public API requests and has a labeled fallback.
-- Contact prepares an email draft for the visitor to review and send. No backend message delivery or tracking.
+## Cloudflare Pages
 
-## Content
+The project is configured for the existing Cloudflare Pages setup:
 
-- `src/data/portfolio.ts`: supplied personal information and projects.
-- `src/data/credentials.ts`: clean learning-profile URLs and verified certificate details.
-- `src/os/Modules.tsx`: module content and behavior.
-- `src/os/catalog.ts`: app navigation and learning-tool groups.
-- `src/os/Window.tsx`: desktop window controls.
-- `src/os/os.css`: layout and appearance.
-- `src/os/Effects.tsx`: cursor and ambient effects.
-- `src/lib/terminal-engine.ts`: command parser and virtual filesystem.
-- `public/resume.html`: printable profile; keep synchronized with profile data.
-- `index.html`: metadata and structured profile links.
+- Production branch: `main`
+- Build command: `npm run build`
+- Build output directory: `dist`
+- Root directory: `/`
 
-The supplied TryHackMe PDFs show Cyber Security 101 (14 May 2025, TUSHAR PRADHAN) and Pre Security (7 May 2025, recipient displayed as UnKnown). Original names and issuer links are preserved. No platform rank, badge, or CTF result is inferred from a profile URL.
+The site uses root-relative routes and the canonical domain `https://tusharpradhan.com.np/`.
 
-## Validation
+## Portfolio features
 
-Production TypeScript/Vite build and 13 terminal behavior checks passed. Chromium checks covered desktop, tablet, and mobile layouts, certificate cards, terminal output, window drag/resize/maximize/minimize/restore, keyboard closing, command palette, module rendering, reduced motion, and horizontal overflow. No JavaScript page errors were observed.
+- Responsive single-page layout with an image-led hero using the supplied mountain and motorcycle photo.
+- Sticky navigation, mobile menu, reading progress bar, back-to-top control, and scroll-reveal effects.
+- Light and dark themes saved in local storage.
+- Project cards with category filters, text search, and source repository links.
+- Recent public GitHub repository list loaded from GitHub's public API, with a clear fallback state.
+- Print-friendly CV page at `public/resume.html`; direct phone and email details are omitted from the public page.
+- Keyboard focus states and reduced-motion support.
+
+## Main content files
+
+- `src/data/portfolio.ts`: profile, education, skills, and selected projects.
+- `src/assets/mountain-rider.webp`: supplied hero photograph.
+- `src/sections/`: page sections and navigation.
+- `src/pages/portfolio.css`: site layout, theme, responsive rules, and animation.
+- `public/resume.html`: viewable and printable CV page.
+- `index.html`: page metadata and social preview information.

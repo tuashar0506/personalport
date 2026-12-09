@@ -1,77 +1,56 @@
+import { useMemo, useState } from "react";
 import SectionHeading from "@/components/SectionHeading";
 import { projects } from "@/data/portfolio";
-import { Github, FolderGit2, ShieldAlert, Swords, Braces } from "lucide-react";
+import { ArrowUpRight, Github, Search, Shield, Network, Code2 } from "lucide-react";
 
-const catIcon: Record<string, React.ReactNode> = {
-  offense: <Swords className="w-4 h-4" />,
-  defense: <ShieldAlert className="w-4 h-4" />,
-  dev: <Braces className="w-4 h-4" />,
-};
-const catLabel: Record<string, string> = {
-  offense: "offensive",
-  defense: "defensive",
-  dev: "dev",
+const filters = ["all", "security", "network", "development"];
+const categoryIcon: Record<string, React.ReactNode> = {
+  security: <Shield size={16} />,
+  defense: <Shield size={16} />,
+  network: <Network size={16} />,
+  development: <Code2 size={16} />,
 };
 
 export default function Projects() {
+  const [filter, setFilter] = useState("all");
+  const [query, setQuery] = useState("");
+  const visible = useMemo(() => projects.filter((project) => {
+    const matchesCategory = filter === "all" || project.category === filter || (filter === "security" && project.category === "defense");
+    const matchesQuery = `${project.name} ${project.description} ${project.tech.join(" ")}`.toLowerCase().includes(query.toLowerCase());
+    return matchesCategory && matchesQuery;
+  }), [filter, query]);
+
   return (
-    <section id="projects" className="relative py-24">
-      <div className="max-w-6xl mx-auto px-6">
-        <SectionHeading index="03" tag="deployments" title="Projects" />
-
-        <div className="grid md:grid-cols-2 gap-6">
-          {projects.map((p, i) => (
-            <article
-              key={p.name}
-              className="reveal trace-card border border-edge bg-panel p-6 flex flex-col"
-              style={{ transitionDelay: `${(i % 2) * 90}ms` }}
-            >
-              <div className="flex items-start justify-between mb-4">
-                <FolderGit2 className="w-8 h-8 text-neon" strokeWidth={1.5} />
-                <span className="flex items-center gap-1.5 font-mono text-[11px] text-neon border border-neon/30 bg-neon/5 px-2.5 py-1">
-                  {catIcon[p.category]}
-                  {catLabel[p.category]}
-                </span>
+    <section id="projects" className="section-block projects-section">
+      <div className="page-wrap">
+        <SectionHeading index="03" tag="SELECTED WORK" title="Built by learning" />
+        <div className="projects-intro reveal"><p>Coursework, experiments, and small builds that turn ideas into hands-on practice.</p><a className="text-link" href="https://github.com/tuashar0506?tab=repositories" target="_blank" rel="noreferrer">Browse GitHub <ArrowUpRight size={15} /></a></div>
+        <div className="project-toolbar reveal">
+          <div className="project-filters" aria-label="Filter projects">
+            {filters.map((item) => <button key={item} className={filter === item ? "active" : ""} aria-pressed={filter === item} onClick={() => setFilter(item)}>{item === "all" ? "All work" : item}</button>)}
+          </div>
+          <label className="project-search"><Search size={15} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Find a project" aria-label="Search projects" /></label>
+        </div>
+        <div className="projects-grid">
+          {visible.map((project) => (
+            <article className="project-card reveal" key={project.name}>
+              <div className="project-card-art" data-kind={project.category}>
+                <div className="project-art-grid" />
+                <span className="project-number">{project.number}</span>
+                <span className="project-art-symbol">{categoryIcon[project.category]}</span>
+                <span className="project-art-word">{project.category === "network" ? "TOPOLOGY" : project.category === "development" ? "BUILD" : "SECURITY"}</span>
               </div>
-
-              <h3 className="font-display text-xl font-bold text-slate-100 mb-2.5">
-                {p.name}
-              </h3>
-              <p className="text-muted2 text-[14px] leading-relaxed flex-1">{p.description}</p>
-
-              <div className="mt-5 flex flex-wrap gap-2">
-                {p.tech.map((t) => (
-                  <span key={t} className="font-mono text-[11px] text-muted2 bg-ink border border-edge px-2.5 py-1">
-                    {t}
-                  </span>
-                ))}
+              <div className="project-card-body">
+                <div className="project-type"><span>{categoryIcon[project.category]}</span>{project.category}</div>
+                <h3>{project.name}</h3>
+                <p>{project.description}</p>
+                <div className="project-tags">{project.tech.map((technology) => <span key={technology}>{technology}</span>)}</div>
+                {project.repo ? <a className="project-link" href={project.repo} target="_blank" rel="noreferrer"><Github size={15} /> View repository <ArrowUpRight size={14} /></a> : <span className="project-note">ACADEMIC NETWORK PROJECT</span>}
               </div>
-
-              <a
-                href={p.repo}
-                target="_blank"
-                rel="noreferrer"
-                className="mt-6 inline-flex items-center gap-2 font-mono text-[13px] text-neon hover:text-glow group w-fit"
-              >
-                <Github className="w-4 h-4" />
-                view_source
-                <span className="group-hover:translate-x-1 transition-transform">-&gt;</span>
-              </a>
             </article>
           ))}
         </div>
-
-        <div className="reveal mt-10 text-center">
-          <a
-            href="https://github.com/tuashar0506?tab=repositories"
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3 border border-neon/50 text-neon font-mono text-sm hover:bg-neon hover:text-ink transition-all"
-          >
-            <Github className="w-4 h-4" />
-            all_repositories -&gt;
-          </a>
-        </div>
+        {visible.length === 0 && <p className="empty-search">No projects match that search. Try another word.</p>}
       </div>
     </section>
   );

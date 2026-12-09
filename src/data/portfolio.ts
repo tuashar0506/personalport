@@ -1,113 +1,124 @@
 export const profile = {
   name: "Tushar Pradhan",
   handle: "tuashar0506",
-  title: "Cybersecurity Student | Ethical Hacker",
-  tagline: "Securing systems. Breaking limits.",
-  email: "hello@tusharpradhan.com.np",
+  title: "Cybersecurity Student",
+  tagline: "Learning how systems break so I can help make them safer.",
+  email: "",
   github: "https://github.com/tuashar0506",
-  location: "Nepal",
-  githubSince: "2024",
+  linkedin: "https://www.linkedin.com/in/tushar-pradhan-7b74b4410/",
+  location: "Kathmandu, Nepal",
+  status: "Open to part-time IT roles and internships",
 };
 
 export const about = [
-  "I'm Tushar Pradhan, a BSc Ethical Hacking and Cybersecurity student at Softwarica College of IT and E-Commerce. I spend most of my time in the lab — breaking things on purpose, then learning how to defend them.",
-  "My focus is offensive security: penetration testing, network reconnaissance, and vulnerability assessment. I like understanding how attackers think, because that's the fastest way to learn how systems actually fail.",
-  "Right now I'm sharpening my skills through hands-on labs, CTF-style challenges, and building my own security tools in Python. Every project on my GitHub is something I built to understand a real attack or defense technique.",
-  "Goal: earn my place as a junior penetration tester and keep climbing toward red-team work.",
+  "I’m a third-year BSc Ethical Hacking and Cybersecurity student at Softwarica College of IT & E-Commerce. I’m building practical skills through coursework, hands-on labs, and networking projects.",
+  "My current interests include digital forensics, network security, Linux, and penetration-testing fundamentals. I enjoy learning how systems work, documenting what I find, and applying security ideas in controlled environments.",
+  "I’m looking for a part-time IT opportunity or internship in Kathmandu where I can support a team, keep learning, and gain real-world experience.",
 ];
 
 export interface SkillGroup {
   label: string;
   icon: string;
+  level: string;
   items: string[];
 }
 
 export const skillGroups: SkillGroup[] = [
   {
-    label: "Offensive Security",
-    icon: "target",
-    items: ["Ethical Hacking", "Penetration Testing", "Vulnerability Assessment", "OSINT"],
-  },
-  {
-    label: "Defensive & Network",
-    icon: "shield",
-    items: ["Network Security", "Web Security", "Threat Analysis", "Incident Basics"],
-  },
-  {
-    label: "Programming",
+    label: "Operating Systems",
     icon: "code",
-    items: ["Python", "Bash", "JavaScript", "HTML/CSS", "SQL"],
+    level: "INTERMEDIATE",
+    items: ["Kali Linux", "Ubuntu", "Windows", "Linux command line"],
+  },
+  {
+    label: "Networking",
+    icon: "network",
+    level: "BEGINNER",
+    items: ["TCP/IP", "OSI model", "VLANs", "Routing & switching", "OSPF", "EIGRP", "ACLs"],
+  },
+  {
+    label: "Cybersecurity",
+    icon: "target",
+    level: "BEGINNER",
+    items: ["Penetration-testing fundamentals", "Vulnerability analysis", "Threat modeling", "Access control"],
+  },
+  {
+    label: "Digital Forensics",
+    icon: "shield",
+    level: "BEGINNER",
+    items: ["Memory and USB forensics", "Email and network evidence", "Windows Event Log analysis"],
+  },
+  {
+    label: "Tools & Labs",
+    icon: "wrench",
+    level: "INTERMEDIATE",
+    items: ["Wireshark", "NetworkMiner", "Nmap", "GNS3", "Cisco Packet Tracer", "VirtualBox", "TryHackMe"],
+  },
+  {
+    label: "Programming & Data",
+    icon: "database",
+    level: "BEGINNER",
+    items: ["Python", "C", "SQL", "Bash", "PowerShell fundamentals", "MySQL", "Git & GitHub"],
   },
 ];
 
 export const tools = [
-  "Kali Linux",
-  "Nmap",
-  "Burp Suite",
-  "Metasploit",
-  "Wireshark",
-  "John the Ripper",
-  "Gobuster",
-  "Git & GitHub",
+  "Wireshark", "NetworkMiner", "Nmap", "Kali Linux", "GNS3", "Cisco Packet Tracer", "VirtualBox", "TryHackMe", "Python", "C", "SQL", "GitHub",
 ];
 
 export interface Project {
   name: string;
-  repo: string;
+  repo?: string;
   description: string;
   tech: string[];
   category: string;
+  number: string;
 }
 
 export const projects: Project[] = [
   {
-    name: "IDS_Guard",
-    repo: "https://github.com/tuashar0506/IDS_Guard",
-    description:
-      "A Python-based intrusion detection system that monitors network traffic and flags suspicious activity — my deep dive into how defenders spot attackers in real time.",
-    tech: ["Python", "Network Security", "IDS"],
-    category: "defense",
-  },
-  {
-    name: "PortScanX",
-    repo: "https://github.com/tuashar0506/PortScanX",
-    description:
-      "A custom port scanner built from scratch in Python for reconnaissance practice — discovering open ports, services, and attack surfaces the way tools like Nmap do under the hood.",
-    tech: ["Python", "Recon", "Sockets"],
-    category: "offense",
+    name: "Network Infrastructure Lab",
+    description: "Designed and configured a multi-layer network in GNS3 and Cisco Packet Tracer, practising VLANs, routing, segmentation, and redundancy.",
+    tech: ["GNS3", "Cisco Packet Tracer", "VLAN", "Routing"],
+    category: "network",
+    number: "01",
   },
   {
     name: "Lifelink",
     repo: "https://github.com/tuashar0506/Web_coursework",
-    description:
-      "Full-stack healthcare platform for Nepal with JWT-based authentication, role-based access control, appointment booking, and medicine management — built with secure development practices.",
+    description: "A full-stack health and emergency services platform built for Nepal, with appointment booking, medicine information, and role-based user and admin features.",
     tech: ["React", "Node.js", "MySQL", "JWT"],
-    category: "dev",
+    category: "development",
+    number: "02",
   },
   {
-    name: "SEM-III-OS",
-    repo: "https://github.com/tuashar0506/SEM-III-OS",
-    description:
-      "Operating systems coursework in C — implementing core OS concepts like process scheduling and memory management to understand systems at the lowest level.",
-    tech: ["C", "Operating Systems"],
-    category: "dev",
+    name: "IDS_Guard",
+    repo: "https://github.com/tuashar0506/IDS_Guard",
+    description: "A Python learning project exploring network monitoring and intrusion-detection concepts.",
+    tech: ["Python", "Network Security", "IDS"],
+    category: "defense",
+    number: "03",
+  },
+  {
+    name: "PortScanX",
+    repo: "https://github.com/tuashar0506/PortScanX",
+    description: "A small Python project for exploring port and service discovery in controlled, authorized lab environments.",
+    tech: ["Python", "Networking", "Sockets"],
+    category: "security",
+    number: "04",
   },
 ];
 
 export const education = [
   {
-    school: "Softwarica College of IT and E-Commerce",
-    program: "BSc Ethical Hacking and Cybersecurity",
-    period: "Undergraduate — In Progress",
-    note: "Studying offensive security, digital forensics, network defense, and secure software development.",
+    school: "Softwarica College of IT & E-Commerce",
+    program: "BSc (Hons) Ethical Hacking and Cybersecurity",
+    period: "Year Three · In progress",
+    note: "Relevant study includes penetration testing, web security, applied forensics, networking, operating systems, security management, cryptography, and reverse engineering.",
   },
 ];
 
 export const fallbackGithub = {
-  publicRepos: 4,
-  languages: [
-    { name: "Python", share: 50, color: "#a3e635" },
-    { name: "JavaScript", share: 25, color: "#4ade80" },
-    { name: "C", share: 25, color: "#166534" },
-  ],
+  publicRepos: 0,
+  languages: [] as { name: string; share: number; color: string }[],
 };

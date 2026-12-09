@@ -1,47 +1,30 @@
 import SectionHeading from "@/components/SectionHeading";
 import { about, profile } from "@/data/portfolio";
-import { GraduationCap, MapPin, Target } from "lucide-react";
+import { ArrowUpRight, GraduationCap, MapPin, ShieldCheck } from "lucide-react";
 
 export default function About() {
   return (
-    <section id="about" className="relative py-24">
-      <div className="max-w-6xl mx-auto px-6">
-        <SectionHeading index="01" tag="whoami" title="About Me" />
-
-        <div className="grid lg:grid-cols-[1.4fr_1fr] gap-12">
-          <div className="reveal space-y-5 text-muted2 leading-relaxed text-[15px]">
-            {about.map((p, i) => (
-              <p key={i}>
-                <span className="font-mono text-neon/70 mr-2">{String(i + 1).padStart(2, "0")}</span>
-                {p}
-              </p>
-            ))}
+    <section id="about" className="section-block about-section">
+      <div className="page-wrap">
+        <SectionHeading index="01" tag="A LITTLE ABOUT ME" title="Curiosity is my starting point" />
+        <div className="about-grid">
+          <div className="about-statement reveal">
+            <span className="quote-mark">“</span>
+            <h3>Understand the system.<br /><em>Then help protect it.</em></h3>
+            <a href="#projects" className="text-link">See what I’m learning <ArrowUpRight size={15} /></a>
           </div>
-
-          <div className="reveal space-y-4">
-            <div className="border border-edge bg-panel p-5 font-mono text-[13px] space-y-3">
-              <div className="flex items-center gap-3 text-muted2">
-                <GraduationCap className="w-4 h-4 text-neon shrink-0" />
-                <span>BSc Ethical Hacking & Cybersecurity</span>
-              </div>
-              <div className="flex items-center gap-3 text-muted2">
-                <MapPin className="w-4 h-4 text-neon shrink-0" />
-                <span>{profile.location}</span>
-              </div>
-              <div className="flex items-center gap-3 text-muted2">
-                <Target className="w-4 h-4 text-neon shrink-0" />
-                <span>Target: junior penetration tester</span>
-              </div>
-            </div>
-
-            <div className="border border-neon/25 bg-neon/5 p-5 font-mono text-[13px]">
-              <p className="text-neon mb-2">// currently</p>
-              <ul className="space-y-1.5 text-muted2">
-                <li>- grinding hands-on security labs</li>
-                <li>- building security tools in Python</li>
-                <li>- documenting everything on GitHub</li>
-              </ul>
-            </div>
+          <div className="about-copy reveal">
+            {about.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+          </div>
+          <div className="about-detail-card reveal">
+            <div className="about-detail-top"><span className="detail-icon"><GraduationCap size={20} /></span><span className="detail-label">CURRENT CHAPTER</span></div>
+            <strong>BSc Ethical Hacking<br />& Cybersecurity</strong>
+            <span className="detail-foot">YEAR THREE · IN PROGRESS</span>
+          </div>
+          <div className="about-detail-card about-detail-accent reveal">
+            <div className="about-detail-top"><span className="detail-icon"><ShieldCheck size={20} /></span><span className="detail-label">LOOKING FOR</span></div>
+            <strong>Part-time IT work<br />or an internship</strong>
+            <span className="detail-foot"><MapPin size={13} /> {profile.location.toUpperCase()}</span>
           </div>
         </div>
       </div>
