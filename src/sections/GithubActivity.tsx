@@ -32,7 +32,7 @@ export default function GithubActivity() {
   return (
     <section id="github" className="section-block github-section">
       <div className="page-wrap">
-        <SectionHeading index="05" tag="OPEN SOURCE TRAIL" title="Notes from GitHub" />
+        <SectionHeading index="07" tag="OPEN SOURCE TRAIL" title="Notes from GitHub" />
         <div className="github-feature reveal">
           <div className="github-profile-card">
             <div className="github-logo"><Github size={25} /></div>

@@ -8,7 +8,7 @@ export default function Contact() {
       <div className="page-wrap">
         <div className="contact-panel reveal">
           <div className="contact-glow" />
-          <SectionHeading index="05" tag="START A CONVERSATION" title="Let’s connect" />
+          <SectionHeading index="08" tag="START A CONVERSATION" title="Let’s connect" />
           <p className="contact-copy">I’m open to part-time IT roles, internships, and learning with people who care about building safer technology.</p>
           <div className="contact-actions">
             <a className="button-primary" href={profile.linkedin} target="_blank" rel="noreferrer"><Linkedin size={17} /> Connect on LinkedIn <ArrowUpRight size={15} /></a>

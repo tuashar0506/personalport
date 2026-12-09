@@ -1,11 +1,34 @@
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
+import { ArrowUpRight, Award, Code2, FileText, FolderGit2, Github, GraduationCap, House, Menu, MessageCircle, Moon, Search, Sun, TerminalSquare, UserRound, X } from "lucide-react";
+import {
+  CommandDialog,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+  CommandSeparator,
+  CommandShortcut,
+} from "@/components/ui/command";
 
 const links = [
   { href: "#about", label: "About" },
   { href: "#skills", label: "Skills" },
   { href: "#projects", label: "Projects" },
   { href: "#education", label: "Journey" },
+  { href: "#terminal", label: "Sandbox" },
+];
+
+const destinations = [
+  { label: "Home", id: "home", icon: House, shortcut: "H" },
+  { label: "About", id: "about", icon: UserRound, shortcut: "A" },
+  { label: "Skills", id: "skills", icon: Code2, shortcut: "S" },
+  { label: "Projects", id: "projects", icon: FolderGit2, shortcut: "P" },
+  { label: "Education", id: "education", icon: GraduationCap, shortcut: "E" },
+  { label: "Credentials", id: "credentials", icon: Award, shortcut: "C" },
+  { label: "Interactive terminal", id: "terminal", icon: TerminalSquare, shortcut: "T" },
+  { label: "GitHub activity", id: "github", icon: Github, shortcut: "G" },
+  { label: "Contact", id: "contact", icon: MessageCircle, shortcut: "↵" },
 ];
 
 export default function Navbar({
@@ -17,6 +40,7 @@ export default function Navbar({
 }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -32,6 +56,31 @@ export default function Navbar({
     window.addEventListener("keydown", closeOnEscape);
     return () => window.removeEventListener("keydown", closeOnEscape);
   }, [open]);
+
+  useEffect(() => {
+    const openPalette = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        setPaletteOpen(true);
+      }
+    };
+    window.addEventListener("keydown", openPalette);
+    return () => window.removeEventListener("keydown", openPalette);
+  }, []);
+
+  const navigateTo = (id: string) => {
+    setPaletteOpen(false);
+    setOpen(false);
+    if (id === "cv") {
+      window.location.assign("/resume.html");
+      return;
+    }
+    window.setTimeout(() => {
+      document.getElementById(id)?.scrollIntoView({
+        behavior: document.documentElement.dataset.motion === "off" ? "auto" : "smooth",
+      });
+    }, 30);
+  };
 
   return (
     <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
@@ -51,6 +100,9 @@ export default function Navbar({
           </a>
         </div>
         <div className="nav-tools">
+          <button className="palette-trigger" onClick={() => setPaletteOpen(true)} aria-label="Open quick navigation" title="Quick navigation (Ctrl or Command + K)">
+            <Search size={15} /><kbd>Ctrl K</kbd>
+          </button>
           <button className="theme-toggle" onClick={onToggleTheme} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`} title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}>
             {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
           </button>
@@ -60,6 +112,26 @@ export default function Navbar({
           </button>
         </div>
       </nav>
+      <CommandDialog open={paletteOpen} onOpenChange={setPaletteOpen} title="Quick navigation" description="Search the portfolio or jump to a section." className="portfolio-command-dialog" showCloseButton>
+        <CommandInput className="portfolio-command-input" placeholder="Search sections and actions…" />
+        <CommandList className="portfolio-command-list">
+          <CommandEmpty>No matching sections.</CommandEmpty>
+          <CommandGroup heading="Navigate">
+            {destinations.map(({ label, id, icon: Icon, shortcut }) => (
+              <CommandItem key={id} value={`${label} ${id}`} onSelect={() => navigateTo(id)} className="portfolio-command-item">
+                <Icon size={16} /><span>{label}</span><CommandShortcut>{shortcut}</CommandShortcut>
+              </CommandItem>
+            ))}
+          </CommandGroup>
+          <CommandSeparator className="portfolio-command-separator" />
+          <CommandGroup heading="Quick actions">
+            <CommandItem value="View CV résumé resume" onSelect={() => navigateTo("cv")} className="portfolio-command-item">
+              <FileText size={16} /><span>View printable CV</span><CommandShortcut>↵</CommandShortcut>
+            </CommandItem>
+          </CommandGroup>
+        </CommandList>
+        <div className="palette-hint"><span>Move with ↑ ↓</span><span>Select with ↵</span><span>Close with Esc</span></div>
+      </CommandDialog>
     </header>
   );
 }

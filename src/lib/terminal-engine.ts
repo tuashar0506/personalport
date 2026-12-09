@@ -3,9 +3,9 @@ import { socials, certificates } from "../data/credentials";
 export const HOME = "/home/guest";
 export const files: Record<string, string> = {
   "/home/guest/README.md":
-    "# TusharOS — portfolio sandbox\n\nExplore a virtual Linux-style filesystem. No real shell, network scans, or server access.\n\nStart here:\n  ls -la\n  cat about.txt\n  cd projects\n  cat IDS_Guard.md\n  help\n  man grep\n\nUse Tab to complete commands and paths. Use Up/Down for history.\nPipes: cat skills.txt | grep Python\nCtrl+L clears the screen. Ctrl+C cancels input.",
-  "/home/guest/about.txt": `${profile.name}\nEthical Hacking and Cybersecurity student\nSoftwarica College of IT and E-Commerce\nLocation: Nepal\nFocus: offensive security, network defense, and secure development.\nGoal: grow toward penetration testing and red-team work.`,
-  "/home/guest/contact.txt": `Email: ${profile.email}\nGitHub: ${profile.github}\nLinkedIn: ${socials.linkedin}\nTryHackMe: ${socials.tryhackme}\nHack The Box: ${socials.hackthebox}\nOpen to practical freelance collaboration.`,
+    "# Tushar Pradhan — portfolio sandbox\n\nExplore a virtual Linux-style filesystem. No real shell, network scans, or server access.\n\nStart here:\n  ls -la\n  cat about.txt\n  cd projects\n  help\n  man grep\n\nUse Tab to complete commands and paths. Use Up/Down for history.\nPipes: cat skills.txt | grep Python\nCtrl+L clears the screen. Ctrl+C cancels input.",
+  "/home/guest/about.txt": `${profile.name}\nEthical Hacking and Cybersecurity student\nSoftwarica College of IT and E-Commerce\nLocation: Nepal\nFocus: digital forensics, network security, and ethical security testing.\nGoal: build practical foundations and contribute to safer systems.`,
+  "/home/guest/contact.txt": `GitHub: ${profile.github}\nLinkedIn: ${socials.linkedin}\nTryHackMe: ${socials.tryhackme}\nHack The Box: ${socials.hackthebox}\n${profile.status}.`,
   "/home/guest/skills.txt":
     skillGroups.map((g) => `${g.label}\n${g.items.join("\n")}`).join("\n\n") +
     "\n\nToolbox\n" +
@@ -13,6 +13,7 @@ export const files: Record<string, string> = {
   "/home/guest/ethics.txt":
     "Permission first. Agree the scope. Respect privacy.\nDocument evidence. Explain limitations. Report responsibly.\nSecurity testing belongs only in owned or explicitly authorized environments.",
   "/home/guest/certificates.txt": certificates
+    .filter((c) => c.recipient === "TUSHAR PRADHAN")
     .map(
       (c) =>
         `${c.title} — ${c.issuer}\nCompleted: ${c.date}\nRecipient shown: ${c.recipient}\nID: ${c.id}\n${c.url}`,
@@ -27,7 +28,7 @@ export const files: Record<string, string> = {
   "/home/guest/notes/networking.md":
     "# Networking foundations\nIP: logical addressing and routing.\nTCP: ordered, reliable byte streams.\nUDP: datagrams without delivery guarantees.\nDNS: resolves names to records.\nTLS: protects data in transit.\n\nTry: man nmap\nNetwork examples here are static demonstrations.",
   "/etc/os-release":
-    'NAME="TusharOS Portfolio"\nVERSION="3.0"\nID=portfolio\nPRETTY_NAME="TusharOS — browser simulation, not an operating system"',
+    'NAME="Portfolio Sandbox"\nVERSION="1.0"\nID=portfolio\nPRETTY_NAME="Tushar Pradhan portfolio browser simulation"',
   "/etc/motd":
     "Welcome, curious mind.\nUnderstand the system. Respect the boundaries.\nType help to explore.",
   "/var/log/lab.log":
@@ -40,7 +41,7 @@ export const files: Record<string, string> = {
   ),
 };
 const manuals: Record<string, [string, string]> = {
-  ctf: ["ctf", "Open CTF practice notes."],
+  ctf: ["ctf", "No dedicated CTF section is published yet. See projects for security learning."],
   certificates: ["certificates", "Open the credential vault."],
   education: ["education", "View current education and learning journey."],
   experience: ["experience", "Open the learning journey."],
@@ -53,7 +54,7 @@ const manuals: Record<string, [string, string]> = {
   scan: ["scan", "Print a fictional lab result. No network scan runs."],
   matrix: [
     "matrix [off]",
-    "Toggle purple matrix rain. Reduced-motion settings take priority.",
+    "Switch the sandbox to a green scanline visual mode. No attack runs.",
   ],
   hack: [
     "hack",
@@ -64,7 +65,7 @@ const manuals: Record<string, [string, string]> = {
   hello: ["hello", "Say hello."],
   fortune: ["fortune", "A small piece of advice."],
   root: ["root", "This browser shell has no elevated privileges."],
-  exit: ["exit", "Close the terminal window."],
+  exit: ["exit", "Show a session-end note. The portfolio page remains open."],
   konami: ["konami", "A small secret for curious visitors."],
   help: ["help [command]", "List available commands, or explain one."],
   man: ["man COMMAND", "Read this command reference. Example: man grep"],
@@ -142,11 +143,11 @@ const manuals: Record<string, [string, string]> = {
   about: ["about", "Read Tushar’s profile."],
   skills: ["skills", "Show technical focus and tools."],
   projects: ["projects", "List the featured projects and repository links."],
-  contact: ["contact", "Show contact email and GitHub."],
+  contact: ["contact", "Show published profile links."],
   ethics: ["ethics", "Read the security principles."],
   open: [
     "open SECTION",
-    "Navigate the portfolio. Sections: home, about, work, services, expertise, journey, notes, process, contact, terminal.",
+    "Navigate the portfolio. Sections: home, about, skills, projects, education, credentials, terminal, github, contact. Use open resume for the printable CV.",
   ],
   theme: [
     "theme green|cyan|violet",
@@ -273,15 +274,15 @@ export function execute(input: string, session: Session): Result {
   try {
     const value = input.trim().toLowerCase();
     const routes: Record<string, string> = {
-      ctf: "ctf",
-      certificates: "certificates",
-      education: "experience",
-      experience: "experience",
+      ctf: "projects",
+      certificates: "credentials",
+      education: "education",
+      experience: "education",
       github: "github",
       resume: "resume",
       tools: "skills",
-      network: "network",
-      status: "system",
+      network: "skills",
+      status: "terminal",
     };
     if (routes[value])
       return {
@@ -306,7 +307,7 @@ export function execute(input: string, session: Session): Result {
       return { output: "Purple dashboard restored.", effect: "normal" };
     if (value === "exit")
       return {
-        output: "Session closed. See you around, operator.",
+        output: "Demo session ended. The portfolio stays open; use the site navigation to continue.",
         effect: "exit",
       };
     if (value === "whoami") return { output: files[HOME + "/about.txt"] };
@@ -383,7 +384,7 @@ export function execute(input: string, session: Session): Result {
             ? manuals[m]
               ? `${m.toUpperCase()}\n\nUSAGE\n  ${manuals[m][0]}\n\n${manuals[m][1]}\n\nBrowser simulation: supported syntax is shown above.`
               : `No manual entry for ${m}. Try help.`
-            : `TUSHAROS COMMAND REFERENCE\n\nEXPLORE\n  about  skills  projects  contact  ethics  open\n  ctf  certificates  education  experience  github\n  resume  tools  network  social  status\n\nFILES & TEXT\n  ls  cd  pwd  cat  less  tree  find\n  grep  head  tail  wc  sort  uniq  echo\n\nSESSION\n  whoami  id  hostname  uname  neofetch\n  date  uptime  history  clear  theme  shortcuts\n\nLEARNING DEMOS\n  nmap --demo   ping --demo   ip addr   ps\n  matrix / matrix off · hack / normal · scan\n  coffee  hello  fortune  konami  exit\n\nType man COMMAND to see supported options.\nTry: cat skills.txt | grep -i python\nRead-only virtual files. No real shell or network access.`,
+            : `PORTFOLIO COMMAND REFERENCE\n\nEXPLORE\n  about  skills  projects  contact  ethics  open\n  certificates  education  github  resume  tools\n\nFILES & TEXT\n  ls  cd  pwd  cat  less  tree  find\n  grep  head  tail  wc  sort  uniq  echo\n\nSESSION\n  whoami  id  hostname  uname  neofetch\n  date  uptime  history  clear  theme  shortcuts\n\nLEARNING DEMOS\n  nmap --demo   ping --demo   ip addr   ps\n  matrix / matrix off · hack / normal · scan\n  coffee  hello  fortune  konami  exit\n\nType man COMMAND to see supported options.\nTry: cat skills.txt | grep -i python\nRead-only virtual files. No real shell or network access.`,
         };
       } else if (args.includes("--help") && manuals[cmd])
         result = { output: manuals[cmd].join("\n\n") };
@@ -549,11 +550,11 @@ export function execute(input: string, session: Session): Result {
       else if (cmd === "uname")
         result = {
           output:
-            "TusharOS 3.7 / browser-based portfolio simulation / not a Linux kernel",
+            "Portfolio sandbox / browser simulation / not a Linux kernel",
         };
       else if (cmd === "neofetch")
         result = {
-          output: `guest@tushar-portfolio\n────────────────────────\nOS       TusharOS 3.7 (simulated)\nHost     Browser sandbox\nShell    Portfolio shell\nTheme    Cyberpunk\nIdentity ${profile.name}\nLocation Nepal\nFocus    Security + development\nContact  ${profile.email}\n────────────────────────\nExplore: ls /home/guest`,
+          output: `guest@tushar-portfolio\n────────────────────────\nOS       Browser simulation\nHost     Portfolio sandbox\nShell    Read-only virtual shell\nIdentity ${profile.name}\nLocation Nepal\nFocus    Digital forensics + network security\n────────────────────────\nExplore: ls /home/guest`,
         };
       else if (cmd === "date")
         result = {
@@ -588,28 +589,18 @@ export function execute(input: string, session: Session): Result {
           ![
             "home",
             "about",
-            "work",
-            "services",
-            "expertise",
-            "journey",
-            "notes",
-            "process",
+            "skills",
+            "projects",
+            "education",
+            "credentials",
+            "github",
             "contact",
             "terminal",
-            "projects",
-            "skills",
-            "ctf",
-            "certificates",
-            "experience",
-            "github",
             "resume",
-            "network",
-            "system",
-            "settings",
           ].includes(section)
         )
           throw new Error(manuals.open.join("\n"));
-        result = { output: `Opening ${section}…`, section };
+        result = { output: `Opening ${section === "resume" ? "printable CV" : section}…`, section };
       } else if (cmd === "theme") {
         if (!["green", "cyan", "violet"].includes(args[0]))
           throw new Error(manuals.theme[0]);

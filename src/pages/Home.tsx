@@ -7,6 +7,8 @@ import About from "@/sections/About";
 import Skills from "@/sections/Skills";
 import Projects from "@/sections/Projects";
 import Education from "@/sections/Education";
+import Credentials from "@/sections/Credentials";
+import TerminalSandbox from "@/sections/TerminalSandbox";
 import GithubActivity from "@/sections/GithubActivity";
 import Contact, { Footer } from "@/sections/Contact";
 import "./portfolio.css";
@@ -69,6 +71,8 @@ export default function Home() {
         <Skills />
         <Projects />
         <Education />
+        <Credentials />
+        <TerminalSandbox />
         <GithubActivity />
         <Contact />
       </main>

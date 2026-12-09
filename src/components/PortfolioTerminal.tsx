@@ -72,7 +72,7 @@ export default function PortfolioTerminal({
       .map((e) => `tushar@cyberlab:${e.cwd} $ ${e.command}\n${e.output}`)
       .join("\n\n");
     const url = URL.createObjectURL(
-      new Blob(["TusharOS — browser simulation transcript\n\n" + text], {
+      new Blob(["Tushar Pradhan portfolio sandbox transcript\n\n" + text], {
         type: "text/plain",
       }),
     );
@@ -104,7 +104,7 @@ export default function PortfolioTerminal({
             <Maximize2 size={16} />
           </button>
         ) : (
-          <span>v3.7</span>
+          <span>DEMO</span>
         )}
       </div>
       <div className="shell-banner">

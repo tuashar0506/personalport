@@ -29,7 +29,10 @@ The site uses root-relative routes and the canonical domain `https://tusharpradh
 - Responsive single-page layout with an image-led hero using the supplied mountain and motorcycle photo.
 - Sticky navigation, mobile menu, reading progress bar, back-to-top control, and scroll-reveal effects.
 - Light and dark themes saved in local storage.
+- Searchable quick navigation with the Ctrl/Command + K shortcut.
 - Project cards with category filters, text search, and source repository links.
+- Verified TryHackMe certificate preview and public practice profile links.
+- Interactive, read-only browser terminal with virtual files and static network demonstrations.
 - Recent public GitHub repository list loaded from GitHub's public API, with a clear fallback state.
 - Print-friendly CV page at `public/resume.html`; direct phone and email details are omitted from the public page.
 - Keyboard focus states and reduced-motion support.
