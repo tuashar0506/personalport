@@ -11,6 +11,7 @@ import Credentials from "@/sections/Credentials";
 import TerminalSandbox from "@/sections/TerminalSandbox";
 import GithubActivity from "@/sections/GithubActivity";
 import Contact, { Footer } from "@/sections/Contact";
+import AppInstallNotice from "@/components/AppInstallNotice";
 import "./portfolio.css";
 
 type Theme = "dark" | "light";
@@ -77,6 +78,7 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
+      <AppInstallNotice />
       <button
         className={`back-to-top ${showTop ? "visible" : ""}`}
         aria-label="Back to top"

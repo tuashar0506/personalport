@@ -1,10 +1,15 @@
 {
   "name": "Tushar Pradhan | Cybersecurity Portfolio",
   "short_name": "Tushar Portfolio",
+  "description": "Explore Tushar Pradhan's cybersecurity learning, projects, and portfolio.",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
   "background_color": "#100c15",
   "theme_color": "#100c15",
+  "categories": ["education", "portfolio", "technology"],
+  "prefer_related_applications": false,
   "icons": [
     {
       "src": "/favicon.svg",
