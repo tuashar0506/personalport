@@ -12,6 +12,7 @@ import TerminalSandbox from "@/sections/TerminalSandbox";
 import GithubActivity from "@/sections/GithubActivity";
 import Contact, { Footer } from "@/sections/Contact";
 import AppInstallNotice from "@/components/AppInstallNotice";
+import MouseEffects from "@/components/MouseEffects";
 import "./portfolio.css";
 
 type Theme = "dark" | "light";
@@ -54,6 +55,7 @@ export default function Home() {
 
   return (
     <div ref={ref} className="portfolio-shell">
+      <MouseEffects />
       <div className="scroll-progress" aria-hidden="true" style={{ transform: `scaleX(${progress / 100})` }} />
       <a className="skip-link" href="#main-content">Skip to content</a>
       <Navbar theme={theme} onToggleTheme={() => setTheme((t) => (t === "dark" ? "light" : "dark"))} />
