@@ -1,24 +1,49 @@
 import { useState } from "react";
 import SectionHeading from "@/components/SectionHeading";
 import { profile } from "@/data/portfolio";
-import { ArrowUpRight, Check, Copy, Github, Linkedin, Mail, MoveUpRight } from "lucide-react";
+import { ArrowUpRight, Check, Copy, Github, Linkedin, Mail, MoveUpRight, Share2 } from "lucide-react";
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
-  const [copyMessage, setCopyMessage] = useState("");
+  const [actionMessage, setActionMessage] = useState("");
 
   const copyEmail = async () => {
     try {
       await navigator.clipboard.writeText(profile.email);
       setCopied(true);
-      setCopyMessage("Email copied to clipboard.");
+      setActionMessage("Email copied to clipboard.");
       window.setTimeout(() => {
         setCopied(false);
-        setCopyMessage("");
+        setActionMessage("");
       }, 2400);
     } catch {
       setCopied(false);
-      setCopyMessage("Copy is unavailable here. Select the address or use the email link.");
+      setActionMessage("Copy is unavailable here. Select the address or use the email link.");
+    }
+  };
+
+  const sharePortfolio = async () => {
+    const shareData = {
+      title: "Tushar Pradhan | Cybersecurity Portfolio",
+      text: "Explore my cybersecurity portfolio and projects.",
+      url: window.location.origin,
+    };
+
+    if (navigator.share) {
+      try {
+        await navigator.share(shareData);
+        setActionMessage("Portfolio shared.");
+        return;
+      } catch (error) {
+        if (error instanceof DOMException && error.name === "AbortError") return;
+      }
+    }
+
+    try {
+      await navigator.clipboard.writeText(shareData.url);
+      setActionMessage("Portfolio link copied to clipboard.");
+    } catch {
+      setActionMessage("Sharing is unavailable here. Copy the website address from your browser.");
     }
   };
 
@@ -40,10 +65,11 @@ export default function Contact() {
               <span>{copied ? "Copied" : "Copy"}</span>
             </button>
           </div>
-          <p className="contact-copy-status" role="status" aria-live="polite">{copyMessage}</p>
+          <p className="contact-copy-status" role="status" aria-live="polite">{actionMessage}</p>
           <div className="contact-actions">
             <a className="button-primary" href={profile.linkedin} target="_blank" rel="noreferrer"><Linkedin size={17} /> Connect on LinkedIn <ArrowUpRight size={15} /></a>
             <a className="button-secondary" href={profile.github} target="_blank" rel="noreferrer"><Github size={17} /> Explore GitHub <ArrowUpRight size={15} /></a>
+            <button className="button-secondary button-share" type="button" onClick={sharePortfolio}><Share2 size={16} /> Share portfolio</button>
           </div>
           <div className="contact-bottom"><span><i /> {profile.status}</span><MoveUpRight size={17} /></div>
         </div>
