@@ -3,7 +3,7 @@ export const profile = {
   handle: "tuashar0506",
   title: "Cybersecurity Student",
   tagline: "Learning how systems break so I can help make them safer.",
-  email: "",
+  email: "hello@tusharpradhan.com.np",
   github: "https://github.com/tuashar0506",
   linkedin: "https://www.linkedin.com/in/tushar-pradhan-7b74b4410/",
   location: "Kathmandu, Nepal",
