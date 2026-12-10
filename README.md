@@ -31,7 +31,7 @@ The site uses root-relative routes and the canonical domain `https://tusharpradh
 - Light and dark themes saved in local storage.
 - Searchable quick navigation with the Ctrl/Command + K shortcut.
 - Project cards with category filters, text search, and source repository links.
-- Verified TryHackMe and CognitivEdge certificate previews, including the Behavioural Intelligence completion badge and direct verification link.
+- Verified TryHackMe and CognitivEdge certificate previews, including the Behavioural Intelligence completion badge, full PDF, and verification link.
 - Coursework and guided lab highlights for digital forensics, cybersecurity practice, and network infrastructure.
 - Public TryHackMe and Hack The Box practice profile links.
 - Interactive, read-only browser terminal with virtual files and static network demonstrations.

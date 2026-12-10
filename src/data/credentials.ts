@@ -19,6 +19,7 @@ export interface Certificate {
   highlights?: string[];
   verificationUrl?: string;
 }
+
 export const certificates: Certificate[] = [
   {
     id: "cognitivedge-cmxehh6bt00463ln9e1xlx2b1",
@@ -28,7 +29,7 @@ export const certificates: Certificate[] = [
     date: "8 December 2026",
     duration: "12-day course · final exam passed",
     image: "/certificates/cognitivedge-behavioural-intelligence.webp",
-    url: "https://cognitivedge.tech/certificate/cmxehh6bt00463ln9e1xlx2b1",
+    url: "/certificates/cognitivedge-behavioural-intelligence.pdf",
     featured: true,
     courseTitle: "The Psychology and Economics of Technology",
     summary:
