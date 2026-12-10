@@ -74,56 +74,82 @@ export interface Project {
   category: string;
   number: string;
   context?: string;
+  highlights: string[];
 }
 
 export const projects: Project[] = [
   {
     name: "Network Infrastructure Lab",
-    description: "Designed and configured a multi-layer network in GNS3 and Cisco Packet Tracer, practising VLANs, routing, segmentation, and redundancy.",
+    description: "Configured VLANs, routing, segmentation, and redundancy in a multi-layer GNS3 and Packet Tracer lab.",
     tech: ["GNS3", "Cisco Packet Tracer", "VLAN", "Routing"],
     category: "network",
     number: "01",
     context: "ACADEMIC NETWORK PROJECT",
+    highlights: [
+      "Designed a multi-layer topology with GNS3 and Cisco Packet Tracer.",
+      "Practised VLAN segmentation, routing, and network redundancy.",
+    ],
   },
   {
     name: "Digital Forensics Coursework",
-    description: "Completed guided coursework labs covering memory, USB, email, and network evidence, including traffic analysis with Wireshark and NetworkMiner.",
+    description: "Guided evidence exercises across memory, USB, email, and network data, with traffic review in Wireshark and NetworkMiner.",
     tech: ["Memory Analysis", "USB Evidence", "Wireshark", "NetworkMiner"],
     category: "defense",
     number: "02",
     context: "COURSEWORK & LABS",
+    highlights: [
+      "Reviewed memory, USB, email, and network evidence in guided labs.",
+      "Used Wireshark and NetworkMiner for network traffic analysis.",
+    ],
   },
   {
     name: "Cybersecurity Lab Practice",
-    description: "Built security fundamentals through controlled labs in Linux security tools, basic penetration testing, password and hash analysis, and CVE research.",
+    description: "Controlled lab practice with Linux security tools, Nmap, password and hash analysis, and introductory CVE research.",
     tech: ["Kali Linux", "Nmap", "Hash Analysis", "TryHackMe"],
     category: "security",
     number: "03",
     context: "GUIDED LAB PRACTICE",
+    highlights: [
+      "Practised Nmap and Linux security tools in controlled environments.",
+      "Worked through password and hash analysis and CVE research.",
+    ],
   },
   {
     name: "Lifelink",
     repo: "https://github.com/tuashar0506/Web_coursework",
-    description: "A full-stack health and emergency services platform built for Nepal, with appointment booking, medicine information, and role-based user and admin features.",
-    tech: ["React", "Node.js", "MySQL", "JWT"],
+    description: "A healthcare and emergency services platform for Nepal, covering appointments, emergency requests, medicine information, and user/admin workflows.",
+    tech: ["React", "Express", "Node.js", "MySQL", "JWT"],
     category: "development",
     number: "04",
+    highlights: [
+      "Includes role-based user/admin access and JWT session handling.",
+      "README documents appointment, emergency request, medicine, and pharmacy flows.",
+    ],
   },
   {
     name: "IDS_Guard",
     repo: "https://github.com/tuashar0506/IDS_Guard",
-    description: "A Python learning project exploring network monitoring and intrusion-detection concepts.",
+    description: "A Python client/server intrusion-detection project with failed-login monitoring, temporary IP blocks, and protected event logs.",
     tech: ["Python", "Network Security", "IDS"],
     category: "defense",
     number: "05",
+    highlights: [
+      "Tracks failed logins and temporarily blocks an IP after repeated attempts.",
+      "Stores event records in SQLite and protects log messages with Fernet encryption.",
+      "Includes a TLS client/server flow and an admin interface.",
+    ],
   },
   {
     name: "PortScanX",
     repo: "https://github.com/tuashar0506/PortScanX",
-    description: "A small Python project for exploring port and service discovery in controlled, authorized lab environments.",
+    description: "A Python command-line scanner for TCP ports and best-effort UDP checks, with concurrent scans and JSON/CSV exports.",
     tech: ["Python", "Networking", "Sockets"],
     category: "security",
     number: "06",
+    highlights: [
+      "Runs concurrent TCP scans and best-effort UDP checks.",
+      "Reports port state, likely service name, and response time; exports CSV or JSON.",
+    ],
   },
 ];
 
