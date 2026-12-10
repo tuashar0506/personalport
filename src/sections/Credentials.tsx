@@ -1,21 +1,46 @@
 import SectionHeading from "@/components/SectionHeading";
 import { certificates, socials } from "@/data/credentials";
-import { ArrowUpRight, BadgeCheck, ExternalLink } from "lucide-react";
+import { ArrowDownToLine, ArrowUpRight, BadgeCheck, ExternalLink, ShieldCheck } from "lucide-react";
 
 const verifiedCertificates = certificates.filter(
   (certificate) => certificate.recipient === "TUSHAR PRADHAN",
 );
 
 export default function Credentials() {
+  const featuredCertificate = verifiedCertificates.find((certificate) => certificate.featured);
+  const otherCertificates = verifiedCertificates.filter((certificate) => !certificate.featured);
+
   return (
     <section id="credentials" className="section-block credentials-section">
       <div className="page-wrap">
         <SectionHeading index="05" tag="LEARNING PROOF" title="Credentials & practice" />
         <p className="section-intro reveal">
-          A verified learning milestone, alongside the platforms where I continue building practical skills.
+          Course completions and hands-on learning, with direct links to the original evidence.
         </p>
         <div className="credentials-grid">
-          {verifiedCertificates.map((certificate) => (
+          {featuredCertificate && (
+            <article className="credential-card credential-card-featured reveal" key={featuredCertificate.id}>
+              <a className="credential-image-link credential-featured-image" href={featuredCertificate.url} target="_blank" rel="noreferrer" aria-label={`View the ${featuredCertificate.title} certificate PDF`}>
+                <img src={featuredCertificate.image} alt={`${featuredCertificate.title} course completion badge issued to Tushar Pradhan`} loading="lazy" />
+                <span className="credential-image-action"><ExternalLink size={15} /> View certificate PDF</span>
+                <span className="credential-image-stamp">COGNITIVE EDGE <i /> 2026</span>
+              </a>
+              <div className="credential-content credential-featured-content">
+                <div className="credential-kicker"><BadgeCheck size={15} /> FEATURED COURSE COMPLETION <span>{featuredCertificate.date}</span></div>
+                <h3>{featuredCertificate.title}</h3>
+                <h4>{featuredCertificate.courseTitle}</h4>
+                <p className="credential-summary">{featuredCertificate.summary}</p>
+                <div className="credential-highlights">
+                  {featuredCertificate.highlights?.map((highlight) => <span key={highlight}>{highlight}</span>)}
+                </div>
+                <div className="credential-actions">
+                  <a className="credential-link" href={featuredCertificate.url} download="Tushar-Pradhan-CognitivEdge-Behavioural-Intelligence.pdf"><ArrowDownToLine size={15} /> Download certificate PDF</a>
+                  {featuredCertificate.verificationUrl && <a className="credential-verify" href={featuredCertificate.verificationUrl} target="_blank" rel="noreferrer"><ShieldCheck size={15} /> Verify credential <ArrowUpRight size={14} /></a>}
+                </div>
+              </div>
+            </article>
+          )}
+          {otherCertificates.map((certificate) => (
             <article className="credential-card reveal" key={certificate.id}>
               <a className="credential-image-link" href={certificate.url} target="_blank" rel="noreferrer" aria-label={`Open ${certificate.title} certificate`}>
                 <img src={certificate.image} alt={`${certificate.title} certificate issued to Tushar Pradhan`} loading="lazy" />
